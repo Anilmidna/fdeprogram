@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FDE Certification Program — 4 Tiers | DevPro Academy</title>
+<style>
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface-hover: #232633;
+  --border: #2a2d3a;
+  --text: #e8e9ed;
+  --text-muted: #8b8fa3;
+  --accent: #4f8ff7;
+  --accent-dim: rgba(79,143,247,0.12);
+  --green: #34d399;
+  --green-dim: rgba(52,211,153,0.12);
+  --amber: #f59e0b;
+  --amber-dim: rgba(245,158,11,0.12);
+  --red: #ef4444;
+  --red-dim: rgba(239,68,68,0.12);
+  --purple: #a78bfa;
+  --purple-dim: rgba(167,139,250,0.12);
+  --teal: #2dd4bf;
+  --teal-dim: rgba(45,212,191,0.12);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+.container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+/* Header */
+.header { text-align: center; padding: 2.5rem 0 2rem; border-bottom: 1px solid var(--border); margin-bottom: 2rem; }
+.header-badge { display: inline-block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); background: var(--accent-dim); padding: 4px 14px; border-radius: 20px; margin-bottom: 1rem; }
+.header h1 { font-size: 2rem; font-weight: 600; margin-bottom: 0.5rem; }
+.header p { color: var(--text-muted); font-size: 1rem; }
+
+/* Level ladder overview cards */
+.ladder-section { margin-bottom: 2rem; }
+.ladder-section h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.25rem; }
+.ladder-section > p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem; }
+.ladder-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.ladder-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem; position: relative; overflow: hidden; }
+.ladder-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.ladder-card.lc-fde4::before { background: linear-gradient(90deg, #4f8ff7, #6aa3fa); }
+.ladder-card.lc-fde3::before { background: linear-gradient(90deg, #2dd4bf, #5ee8d8); }
+.ladder-card.lc-fde2::before { background: linear-gradient(90deg, #f59e0b, #f7b84a); }
+.ladder-card.lc-fde1::before { background: linear-gradient(90deg, #a78bfa, #c4b0fb); }
+.ladder-card .lc-level { font-size: 1.1rem; font-weight: 700; margin-bottom: 2px; }
+.ladder-card.lc-fde4 .lc-level { color: var(--accent); }
+.ladder-card.lc-fde3 .lc-level { color: var(--teal); }
+.ladder-card.lc-fde2 .lc-level { color: var(--amber); }
+.ladder-card.lc-fde1 .lc-level { color: var(--purple); }
+.ladder-card .lc-name { font-size: 0.8rem; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+.ladder-card .lc-row { font-size: 0.72rem; color: var(--text-muted); padding: 3px 0; border-top: 1px solid var(--border); }
+.ladder-card .lc-row:first-of-type { border-top: none; }
+.ladder-card .lc-row strong { color: var(--text); font-weight: 600; }
+
+/* Skills progression table (shared, cross-level) */
+.depth-section { margin-bottom: 2rem; }
+.depth-section h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.25rem; }
+.depth-section > p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; }
+.depth-table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+.depth-table th { padding: 8px; text-align: left; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); border-bottom: 2px solid var(--border); }
+.depth-table td { padding: 9px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.depth-table .topic-name { font-weight: 600; color: var(--text); width: 20%; }
+.depth-table th.col-fde4 { color: var(--accent); background: var(--accent-dim); border-bottom: 2px solid var(--accent); }
+.depth-table th.col-fde3 { color: var(--teal); background: var(--teal-dim); border-bottom: 2px solid var(--teal); }
+.depth-table th.col-fde2 { color: var(--amber); background: var(--amber-dim); border-bottom: 2px solid var(--amber); }
+.depth-table th.col-fde1 { color: var(--purple); background: var(--purple-dim); border-bottom: 2px solid var(--purple); }
+
+/* Tabs */
+.tab-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+.tab-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 0.75rem; text-align: center; cursor: pointer; transition: all 0.2s ease; }
+.tab-btn:hover { background: var(--surface-hover); }
+.tab-btn .tb-level { font-size: 0.95rem; font-weight: 700; }
+.tab-btn .tb-name { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
+.tab-btn.active { border-width: 2px; }
+.tab-btn[data-track="fde4"].active { border-color: var(--accent); background: var(--accent-dim); }
+.tab-btn[data-track="fde4"] .tb-level { color: var(--accent); }
+.tab-btn[data-track="fde3"].active { border-color: var(--teal); background: var(--teal-dim); }
+.tab-btn[data-track="fde3"] .tb-level { color: var(--teal); }
+.tab-btn[data-track="fde2"].active { border-color: var(--amber); background: var(--amber-dim); }
+.tab-btn[data-track="fde2"] .tb-level { color: var(--amber); }
+.tab-btn[data-track="fde1"].active { border-color: var(--purple); background: var(--purple-dim); }
+.tab-btn[data-track="fde1"] .tb-level { color: var(--purple); }
+
+/* Track content */
+.track-stats { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem; }
+.track-stat { text-align: center; }
+.track-stat .num { font-size: 1.4rem; font-weight: 600; }
+.track-stat .label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+.role-callout { border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; font-size: 0.85rem; color: var(--text); }
+.role-callout strong { }
+
+/* Day cards grid */
+.day-cards-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 6px; }
+.day-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem; cursor: pointer; transition: all 0.25s ease; position: relative; overflow: hidden; min-height: 120px; display: flex; flex-direction: column; }
+.day-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+.day-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.day-card.active { border-color: rgba(255,255,255,0.25); }
+.day-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.day-card-num { font-size: 0.68rem; font-weight: 700; padding: 2px 9px; border-radius: 20px; letter-spacing: 0.5px; }
+.day-card-badge { font-size: 0.58rem; font-weight: 600; padding: 2px 7px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+.day-card h4 { font-size: 0.78rem; font-weight: 600; margin-bottom: 5px; line-height: 1.3; }
+.day-card p { font-size: 0.68rem; color: var(--text-muted); line-height: 1.35; flex-grow: 1; }
+.day-card .day-hours { font-size: 0.62rem; color: var(--text-muted); margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
+
+/* Phase colors reused for day cards by phase */
+.ph-foundation::before { background: linear-gradient(90deg, #4f8ff7, #6aa3fa); }
+.ph-foundation .day-card-num { color: var(--accent); background: var(--accent-dim); }
+.ph-foundation .day-card-badge { background: var(--accent-dim); color: var(--accent); }
+.ph-mindset::before { background: linear-gradient(90deg, #fb7185, #f9a8d4); }
+.ph-mindset .day-card-num { color: #fb7185; background: rgba(251,113,133,0.12); }
+.ph-mindset .day-card-badge { background: rgba(251,113,133,0.12); color: #fb7185; }
+.ph-hyperscaler::before { background: linear-gradient(90deg, #34d399, #5ee0b3); }
+.ph-hyperscaler .day-card-num { color: var(--green); background: var(--green-dim); }
+.ph-hyperscaler .day-card-badge { background: var(--green-dim); color: var(--green); }
+.ph-production::before { background: linear-gradient(90deg, #f59e0b, #f7b84a); }
+.ph-production .day-card-num { color: var(--amber); background: var(--amber-dim); }
+.ph-production .day-card-badge { background: var(--amber-dim); color: var(--amber); }
+.ph-arb::before { background: linear-gradient(90deg, #ef4444, #f87171); }
+.ph-arb .day-card-num { color: var(--red); background: var(--red-dim); }
+.ph-arb .day-card-badge { background: var(--red-dim); color: var(--red); }
+.ph-capstone::before { background: linear-gradient(90deg, #a78bfa, #c4b0fb); }
+.ph-capstone .day-card-num { color: var(--purple); background: var(--purple-dim); }
+.ph-capstone .day-card-badge { background: var(--purple-dim); color: var(--purple); }
+
+/* Day detail panels */
+.day-detail { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; animation: slideDown 0.25s ease; }
+.day-detail.active { display: block; }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+.detail-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+.detail-header h3 { font-size: 1.05rem; font-weight: 600; }
+.detail-close { background: none; border: 1px solid var(--border); color: var(--text-muted); width: 28px; height: 28px; border-radius: 6px; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; }
+.detail-close:hover { background: var(--surface-hover); color: var(--text); }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.detail-section h4 { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.6rem; }
+.detail-section ul { list-style: none; padding: 0; }
+.detail-section li { font-size: 0.83rem; padding: 5px 0; padding-left: 1.1rem; position: relative; color: var(--text); }
+.detail-section li::before { content: ''; position: absolute; left: 0; top: 12px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.detail-section.mindset li::before { background: #fb7185; }
+.detail-section.assessment li::before { background: var(--purple); }
+.detail-note { font-size: 0.73rem; color: var(--text-muted); margin-top: 0.6rem; font-style: italic; }
+
+/* Diff / cert cards */
+.diff-section { margin: 1.5rem 0; }
+.diff-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--red); border-radius: 12px; padding: 1.1rem 1.25rem; font-size: 0.83rem; }
+.diff-card h4 { font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--red); }
+
+.cert-section { margin-top: 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; text-align: center; }
+.cert-section .cert-title { font-size: 1.2rem; font-weight: 700; }
+.cert-section p { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.4rem; }
+
+/* Footer */
+.footer { text-align: center; padding: 2rem 0; border-top: 1px solid var(--border); margin-top: 2rem; }
+.footer p { font-size: 0.8rem; color: var(--text-muted); }
+.footer .brand { font-size: 0.85rem; color: var(--text); font-weight: 600; margin-bottom: 0.25rem; }
+
+@media (max-width: 900px) {
+  .ladder-grid, .tab-bar { grid-template-columns: repeat(2, 1fr); }
+  .day-cards-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+  .ladder-grid, .tab-bar { grid-template-columns: 1fr; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .day-cards-grid { grid-template-columns: repeat(2, 1fr); }
+  .track-stats { flex-direction: column; gap: 0.75rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-badge">DevPro Academy</div>
+  <h1>Forward Deployed Engineer (FDE) Certification Program</h1>
+  <p>Four career-stage tracks — one AI delivery career ladder, built on AWS</p>
+</div>
+
+<!-- WHAT IS THIS PROGRAM ABOUT -->
+<div class="ladder-section">
+  <h2>What This Program Is About</h2>
+  <p style="font-size: 0.9rem; line-height: 1.7; color: var(--text); margin-bottom: 1rem;">Most AI courses teach you to build a chatbot in isolation. This program teaches you the thing that actually gets paid for in the real world: take an ambiguous business problem, figure out the right AI solution, build it on real cloud infrastructure, and defend it to the people whose budget and reputation are on the line.</p>
+  <p style="font-size: 0.9rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 1.25rem;">It's one career ladder with four entry points — Junior FDE, FDE, Senior FDE, and FDE Architect — so you join at the depth that matches where you already are, and grow from there. Every level ends in a real certification and a portfolio project you can show an employer or a client.</p>
+  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+    <div style="background: rgba(79,143,247,0.08); border-radius: 10px; padding: 12px 14px; border-left: 3px solid var(--accent);">
+      <p style="font-size: 0.72rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; letter-spacing: 0.5px;">DISCOVER</p>
+      <p style="font-size: 0.8rem; color: var(--text); line-height: 1.4;">Take an ambiguous business problem and frame it into a clear, fundable AI solution</p>
+    </div>
+    <div style="background: rgba(52,211,153,0.08); border-radius: 10px; padding: 12px 14px; border-left: 3px solid var(--green);">
+      <p style="font-size: 0.72rem; font-weight: 700; color: var(--green); margin-bottom: 4px; letter-spacing: 0.5px;">BUILD</p>
+      <p style="font-size: 0.8rem; color: var(--text); line-height: 1.4;">Ship a working GenAI solution on AWS with security, monitoring, and cost control built in from day one</p>
+    </div>
+    <div style="background: rgba(167,139,250,0.08); border-radius: 10px; padding: 12px 14px; border-left: 3px solid var(--purple);">
+      <p style="font-size: 0.72rem; font-weight: 700; color: var(--purple); margin-bottom: 4px; letter-spacing: 0.5px;">DEFEND</p>
+      <p style="font-size: 0.8rem; color: var(--text); line-height: 1.4;">Present and defend your solution to real stakeholders — reviewers, architects, and business sponsors</p>
+    </div>
+  </div>
+</div>
+
+<!-- LEVEL LADDER OVERVIEW -->
+<div class="ladder-section">
+  <h2>The FDE Career Ladder</h2>
+  <p>Same core discipline — cloud-native GenAI delivery for enterprise clients — taught at four different depths, matched to four different career stages. Every level ends in a certification.</p>
+  <div class="ladder-grid">
+    <div class="ladder-card lc-fde4">
+      <div class="lc-level">FDE4</div>
+      <div class="lc-name">Junior FDE</div>
+      <div class="lc-row"><strong>Audience:</strong> Freshers, B.Tech graduates</div>
+      <div class="lc-row"><strong>Duration:</strong> Up to 10 days (80h)</div>
+      <div class="lc-row"><strong>Entry:</strong> Assessment-gated, most start Day 1</div>
+      <div class="lc-row"><strong>Cert:</strong> Junior FDE</div>
+    </div>
+    <div class="ladder-card lc-fde3">
+      <div class="lc-level">FDE3</div>
+      <div class="lc-name">FDE</div>
+      <div class="lc-row"><strong>Audience:</strong> 1–4 years experience</div>
+      <div class="lc-row"><strong>Duration:</strong> Up to 10 days, typically 6 (48–80h)</div>
+      <div class="lc-row"><strong>Entry:</strong> Assessment-gated, most skip to Day 5</div>
+      <div class="lc-row"><strong>Cert:</strong> FDE</div>
+    </div>
+    <div class="ladder-card lc-fde2">
+      <div class="lc-level">FDE2</div>
+      <div class="lc-name">Senior FDE</div>
+      <div class="lc-row"><strong>Audience:</strong> 5–10 years experience</div>
+      <div class="lc-row"><strong>Duration:</strong> 6 days (48h)</div>
+      <div class="lc-row"><strong>Entry:</strong> No foundation — mastery assumed</div>
+      <div class="lc-row"><strong>Cert:</strong> Senior FDE + Mock ARB/SRB</div>
+    </div>
+    <div class="ladder-card lc-fde1">
+      <div class="lc-level">FDE1</div>
+      <div class="lc-name">FDE Architect</div>
+      <div class="lc-row"><strong>Audience:</strong> 10+ years experience</div>
+      <div class="lc-row"><strong>Duration:</strong> 5 days (40h)</div>
+      <div class="lc-row"><strong>Entry:</strong> No foundation — chairs the board</div>
+      <div class="lc-row"><strong>Cert:</strong> FDE Architect</div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS PROGRESSION TABLE -->
+<div class="depth-section">
+  <h2>Skills Progression Across FDE Levels</h2>
+  <p>Same skill, four different levels of mastery. This is the shape of the whole ladder in one table — use it to see exactly where you are today and what the next level asks of you.</p>
+  <table class="depth-table">
+    <thead><tr>
+      <th>Skill</th>
+      <th class="col-fde4">FDE4 — Junior FDE</th>
+      <th class="col-fde3">FDE3 — FDE</th>
+      <th class="col-fde2">FDE2 — Senior FDE</th>
+      <th class="col-fde1">FDE1 — FDE Architect</th>
+    </tr></thead>
+    <tbody id="progression-table-body"></tbody>
+  </table>
+</div>
+
+<!-- TRACK TABS -->
+<div class="tab-bar" id="tab-bar"></div>
+
+<!-- TRACK CONTENT (rendered by JS) -->
+<div id="track-content"></div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p class="brand">DevPro Academy</p>
+  <p>Hands-on, gamified, real-world-scenario training for cloud &amp; GenAI delivery careers.</p>
+</div>
+
+</div>
+
+<script>
+const TRACKS = {
+
+fde4: {
+  label: "FDE4", name: "Junior FDE", color: "accent",
+  audience: "Freshers / B.Tech graduates, 0 years experience",
+  days: 10, hours: 80, cloud: "AWS", cert: "Junior FDE",
+  hasEntryPaths: true, hasArb: false,
+  certBlurb: "Awarded after you build and deploy a working AI prototype on AWS, then present it — the problem you solved, how you built it, and why — to a review panel.",
+  roleCallout: `<strong>What you'll be able to do:</strong> handle a defined task or module inside a larger client engagement — building, testing, and demoing AI features on AWS, with a mentor reviewing your architecture choices along the way. This is where every AI delivery career starts.`,
+  roleColor: "rgba(239,68,68,0.05)", roleBorder: "rgba(239,68,68,0.25)",
+  days_detail: [
+    {num:1, phase:"foundation", badge:"Gated", title:"Application Development", blurb:"Python, CLI, APIs, Git, AWS console basics", hours:"8h",
+      topics:[`Python basics: syntax, functions, data structures — enough to read and modify scripts`,
+        `Command line and terminal fundamentals`,
+        `API fundamentals: REST, JSON, YAML — reading and calling one`,
+        `Git & GitHub basics: clone, commit, push, pull, branches`,
+        `AWS Console navigation: IAM, S3, EC2 — cloud vs. on-prem basics`,
+        `Reading logs and stack traces: basic troubleshooting literacy`,
+        `SDLC and Agile basics: dev/test/prod, sprints, user stories`],
+      mindset:[], assessment:[`Entry-gate MCQ + short practical — clears you into Day 2 if passed`],
+      note:`No prior coding required. Local system + VS Code is sufficient — no cloud account needed yet.`},
+    {num:2, phase:"foundation", badge:"Gated", title:"GenAI Fundamentals", blurb:"LLM literacy, model selection, prompting, Responsible AI", hours:"8h",
+      topics:[`How LLMs work: tokens, embeddings, context window, transformer basics`,
+        `RAG vs. Fine-tuning vs. Agents — practical decision framework`,
+        `Amazon Bedrock model landscape: Claude, Titan, Llama, Mistral — cost/latency/capability trade-offs`,
+        `Prompt engineering basics: zero-shot, few-shot, chain-of-thought`,
+        `Responsible AI and hallucination awareness in enterprise deployments`],
+      mindset:[`FDE role introduction: from engineer to embedded problem-solver`, `Customer discovery basics: listening, scoping, prioritizing`],
+      assessment:[`10 MCQ + 3 scenario questions — given a BFSI/MedTech/Manufacturing scenario, choose the right GenAI approach`]},
+    {num:3, phase:"foundation", badge:"Gated", title:"RAG Awareness", blurb:"How RAG works, vector store landscape, data readiness", hours:"8h",
+      topics:[`How RAG works: document ingestion, embedding, retrieval — conceptual walkthrough`,
+        `Amazon Bedrock Knowledge Bases overview — managed RAG on AWS`,
+        `Vector store landscape: OpenSearch Serverless vs. Aurora PostgreSQL (pgvector)`,
+        `Fine-tuning vs. RAG decision matrix: cost, latency, accuracy, maintenance`,
+        `Data readiness assessment: what makes a client's data usable for AI`],
+      mindset:[`Converting vague business complaints into precise AI problem statements`, `ROI modelling basics for non-technical executives`],
+      assessment:[`Given a scenario, recommend RAG vs. fine-tuning and present as a 5-minute client briefing`],
+      note:`Deep retrieval engineering — hybrid search, re-ranking, RAGAS scoring — is out of scope here. That's Senior FDE (FDE2) territory.`},
+    {num:4, phase:"foundation", badge:"Gated", title:"Agent Orchestration Awareness", blurb:"Agent fundamentals, failure modes, use-case judgment", hours:"8h",
+      topics:[`Agent fundamentals: what agents can do, where they fit`,
+        `Amazon Bedrock Agents overview — what it offers, how to position it`,
+        `Failure modes: cost runaway, hallucination loops, guardrail design (Bedrock Guardrails)`,
+        `Problem-to-solution mapping: matching a business ask to the right GenAI pattern`,
+        `"When not to use AI" — a critical FDE judgment call`],
+      mindset:[`Effort vs. impact matrix for sequencing AI initiatives`, `Domain fluency: BFSI, MedTech, Manufacturing`, `Roleplay: skeptical CTO, tight-budget sponsor`],
+      assessment:[`Given an enterprise problem, recommend an approach, flag failure risks, estimate cost — presented as a client recommendation`],
+      note:`Calibration assessment closes out Foundation — routes each candidate into Day 5.`},
+    {num:5, phase:"mindset", badge:"Mandatory", title:"FDE Mindset", blurb:"Discovery, problem framing, structured communication", hours:"8h",
+      topics:[`The FDE charter: discover, design, build, deploy, defend`,
+        `Running a discovery session: handling ambiguity in client briefs`,
+        `Structured problem solving: effort vs. impact, sequencing initiatives`,
+        `Presenting to non-technical executives — ROI framing`],
+      mindset:[`Roleplay: tight-budget sponsor, first client meeting`],
+      assessment:[`Peer-reviewed discovery brief — translate a raw requirement into a business-to-technical solution sketch`]},
+    {num:6, phase:"hyperscaler", badge:"Mandatory", title:"Hyperscaler I — RAG on AWS", blurb:"Bedrock Knowledge Bases hands-on deploy", hours:"8h",
+      topics:[`Amazon Bedrock Knowledge Bases — hands-on setup and ingestion`,
+        `OpenSearch Serverless vector store configuration`,
+        `IAM roles and policies for Bedrock, Secrets Manager for credentials`,
+        `CloudWatch setup for a RAG pipeline`,
+        `Cost estimate for a RAG endpoint using AWS pricing calculator`],
+      mindset:[`Advising a client on cloud vendor selection`, `Compliance basics: SOX (BFSI), HIPAA (MedTech), ISO (Manufacturing)`],
+      assessment:[`Deploy a working RAG endpoint on Bedrock — evaluated on functionality, security config, and cost estimate`]},
+    {num:7, phase:"hyperscaler", badge:"Mandatory", title:"Hyperscaler II — Agents & Rapid Prototype", blurb:"Bedrock Agents, Streamlit demo, vibe coding", hours:"8h",
+      topics:[`Amazon Bedrock Agents SDK — hands-on build`,
+        `Streamlit/Chainlit frontend hosted on AWS App Runner`,
+        `Vibe coding with Claude/Cursor — prompt-to-working-code workflow`,
+        `Build and demo one client-ready prototype end to end`],
+      mindset:[`Demo culture: every FDE demos their agent to a client`, `Structuring a 10-minute live demo — handling live failures gracefully`],
+      assessment:[`Live demo to a peer panel — functionality + cost estimate presentation`]},
+    {num:8, phase:"production", badge:"Mandatory", title:"Production Readiness I", blurb:"AI risk, LLMOps monitoring, governance awareness", hours:"8h",
+      topics:[`Top AI security risks: prompt injection, data leakage — awareness level`,
+        `PII/PHI handling: Amazon Macie and Comprehend for detection — what scrubbing means`,
+        `LLMOps basics: token/cost/latency monitoring via CloudWatch`,
+        `Hallucination and drift: how to detect, when to escalate`,
+        `Governance basics: EU AI Act, NIST AI RMF, model cards — awareness`],
+      mindset:[`Presenting security posture to a CTO/CISO in plain language`],
+      assessment:[`Roleplay: client CTO asks hard security and compliance questions`]},
+    {num:9, phase:"production", badge:"Mandatory", title:"Production Readiness II", blurb:"Enterprise integration, capstone readiness review", hours:"8h",
+      topics:[`Enterprise integration awareness: connecting agents to SharePoint, SAP, ERP`,
+        `Multi-modal AI: Amazon Rekognition for vision QC, Textract for document intelligence`,
+        `End-to-end cost architecture and ROI case for a client`,
+        `Vendor lock-in and portability — what to flag when a client asks`],
+      mindset:[`Capstone-readiness review with a trainer — architecture sketch + cost walkthrough (a lighter dry run, not a full board)`],
+      assessment:[`Readiness check ahead of Capstone`],
+      note:`No formal Mock ARB/SRB at this level — that begins at Senior FDE (FDE2). This day is a peer/trainer readiness review instead.`},
+    {num:10, phase:"capstone", badge:"Mandatory", title:"Capstone", blurb:"Build, deploy, demo, and present", hours:"8h",
+      topics:[`Build and deploy a working prototype on AWS`, `Architecture diagram + key design decisions document`, `Cost analysis and ROI projection`, `20-minute panel presentation: demo, rationale, customer pitch`],
+      mindset:[], assessment:[`Present your working prototype and design decisions to a review panel for certification`]}
+  ]
+},
+
+fde3: {
+  label: "FDE3", name: "FDE", color: "teal",
+  audience: "1–4 years professional experience",
+  days: 10, hours: 80, cloud: "AWS", cert: "FDE",
+  hasEntryPaths: true, hasArb: false,
+  certBlurb: "Awarded after you build and deploy a working AI solution on AWS, then present and defend it — approach, trade-offs, and results — to a review panel.",
+  roleCallout: `<strong>What you'll be able to do:</strong> run a client engagement independently — scope the problem, choose the right AI pattern, build and deploy a working solution on AWS, and defend your approach to the client. Bigger architecture decisions that span multiple systems are still made together with a Senior FDE or FDE Architect.`,
+  roleColor: "rgba(45,212,191,0.05)", roleBorder: "rgba(45,212,191,0.25)",
+  days_detail: [
+    {num:1, phase:"foundation", badge:"Optional", title:"Application Development", blurb:"Refresher only if the entry assessment flags gaps", hours:"8h",
+      topics:[`Python, CLI, Git/GitHub, REST APIs, AWS Console navigation — assessed against a working-professional bar, not a beginner one`],
+      mindset:[], assessment:[`Only assigned if the entry assessment shows a genuine gap — most FDE3 candidates skip this day entirely`]},
+    {num:2, phase:"foundation", badge:"Optional", title:"GenAI Fundamentals", blurb:"Refresher only if the entry assessment flags gaps", hours:"8h",
+      topics:[`LLM decision frameworks, Bedrock model selection, prompt engineering, Responsible AI — same content as Junior FDE, faster pace`],
+      mindset:[`FDE role framing for professionals moving from a build-only role into client-facing delivery`],
+      assessment:[`Scenario-based recommendation exercise`]},
+    {num:3, phase:"foundation", badge:"Optional", title:"RAG Awareness", blurb:"Refresher only if the entry assessment flags gaps", hours:"8h",
+      topics:[`RAG mechanics, Bedrock Knowledge Bases, vector store landscape, fine-tune vs. RAG decision matrix`],
+      mindset:[`ROI modelling for executive audiences`], assessment:[`Client-briefing style recommendation`]},
+    {num:4, phase:"foundation", badge:"Optional", title:"Agent Orchestration Awareness", blurb:"Refresher only if the entry assessment flags gaps", hours:"8h",
+      topics:[`Agent fundamentals, Bedrock Agents, failure modes, problem-to-solution mapping`],
+      mindset:[`Roleplay: skeptical CTO, tight-budget sponsor`], assessment:[`Client-facing recommendation exercise`],
+      note:`Calibration assessment closes Foundation — most FDE3 candidates route directly to Day 5 from here.`},
+    {num:5, phase:"mindset", badge:"Mandatory", title:"FDE Mindset", blurb:"Independent discovery and structured problem framing", hours:"8h",
+      topics:[`Running a full discovery session independently, without supervision`, `Structured problem solving across multiple competing priorities`, `Presenting a business case to a skeptical sponsor`],
+      mindset:[`Roleplay: multi-stakeholder client, conflicting priorities`],
+      assessment:[`Independently produced discovery brief, peer-reviewed against a working-professional bar`]},
+    {num:6, phase:"hyperscaler", badge:"Mandatory", title:"Hyperscaler I — RAG on AWS", blurb:"Independent build, higher-bar evaluation", hours:"8h",
+      topics:[`Bedrock Knowledge Bases build with less guidance — expected to troubleshoot independently`,
+        `OpenSearch Serverless tuning basics: chunk size, top-k retrieval`,
+        `IAM, Secrets Manager, CloudWatch — configured to a production-hygiene bar, not just "it works"`],
+      mindset:[`Cloud vendor advisory conversation with more nuance — trade-offs, not just a menu`],
+      assessment:[`Deploy + defend configuration choices, not just demonstrate functionality`]},
+    {num:7, phase:"hyperscaler", badge:"Mandatory", title:"Hyperscaler II — Agents & Rapid Prototype", blurb:"Independent agent build + demo", hours:"8h",
+      topics:[`Bedrock Agents with custom action groups`, `Streamlit/Chainlit demo on App Runner`, `Vibe coding a client-ready prototype within the session`],
+      mindset:[`Structuring and recovering a live demo under time pressure`],
+      assessment:[`Live demo to a peer panel — held to a faster build time and higher polish bar than FDE4`]},
+    {num:8, phase:"production", badge:"Mandatory", title:"Production Readiness I", blurb:"Security/governance awareness with monitoring setup", hours:"8h",
+      topics:[`AI security risks, PII/PHI handling, LLMOps monitoring dashboards (not just awareness — actually configuring CloudWatch alarms)`,
+        `Governance basics: EU AI Act, NIST AI RMF, model cards`],
+      mindset:[`Presenting security posture with more technical specificity than FDE4`],
+      assessment:[`Client CTO roleplay + review a live monitoring dashboard and flag red flags`]},
+    {num:9, phase:"production", badge:"Mandatory", title:"Production Readiness II", blurb:"Enterprise integration + capstone readiness review", hours:"8h",
+      topics:[`Enterprise integration awareness, multi-modal AI use cases, end-to-end cost architecture`],
+      mindset:[`Capstone-readiness review — architecture sketch + cost walkthrough`],
+      assessment:[`Readiness check`],
+      note:`Still no formal Mock ARB/SRB at FDE3 — that begins at Senior FDE (FDE2). This is a peer/trainer readiness review.`},
+    {num:10, phase:"capstone", badge:"Mandatory", title:"Capstone", blurb:"Build, deploy, demo, and present", hours:"8h",
+      topics:[`Working prototype on AWS, architecture diagram, cost analysis, 20-minute panel presentation`],
+      mindset:[], assessment:[`Present your working prototype and design decisions to a review panel, held to an FDE (not Junior FDE) bar`]}
+  ]
+},
+
+fde2: {
+  label: "FDE2", name: "Senior FDE", color: "amber",
+  audience: "5–10 years professional experience",
+  days: 6, hours: 48, cloud: "AWS", cert: "Senior FDE",
+  hasEntryPaths: false, hasArb: true,
+  certBlurb: "Awarded after you design, build, and deploy a production-grade solution on AWS, then defend the full architecture — not just the pattern choice — in a live Mock Architecture & Security Review Board.",
+  roleCallout: `<strong>What you'll be able to do:</strong> own the system architecture behind a client engagement end to end — design it, build it, secure it, and defend it under review. You'll also start shaping AI strategy across a client's account, not just a single project. This track has no foundation days — mastery of the fundamentals is assumed and verified at intake.`,
+  roleColor: "rgba(245,158,11,0.05)", roleBorder: "rgba(245,158,11,0.25)",
+  days_detail: [
+    {num:1, phase:"mindset", badge:"Mandatory", title:"Senior FDE Mindset", blurb:"Account-level strategy and multi-stakeholder discovery", hours:"8h",
+      topics:[`Account-level AI strategy: sequencing a portfolio of initiatives, not a single ask`,
+        `Leading discovery across multiple enterprise stakeholders with competing agendas`,
+        `Negotiating scope and budget with skeptical CxOs`],
+      mindset:[`Roleplay: multi-stakeholder enterprise account with conflicting priorities`],
+      assessment:[`Account strategy brief — sequence three competing AI initiatives and justify the order`]},
+    {num:2, phase:"hyperscaler", badge:"Mandatory", title:"Advanced RAG & Retrieval Engineering", blurb:"Real retrieval engineering on AWS", hours:"8h",
+      topics:[`Hybrid search and re-ranking strategies for production retrieval`,
+        `RAGAS-based retrieval evaluation — building an evaluation harness`,
+        `Custom chunking strategies for domain-specific documents`,
+        `Bedrock Knowledge Bases + Aurora PostgreSQL (pgvector) tuning`,
+        `Building a retrieval-quality dashboard for ongoing monitoring`],
+      mindset:[], assessment:[`Improve a deliberately-poor retrieval pipeline and demonstrate the quality gain with RAGAS metrics`]},
+    {num:3, phase:"hyperscaler", badge:"Mandatory", title:"Advanced Agent Engineering", blurb:"Multi-agent systems and IaC on AWS", hours:"8h",
+      topics:[`Multi-agent orchestration patterns: task decomposition, agent-to-agent coordination`,
+        `Bedrock Agents custom action groups and Lambda-backed tools`,
+        `SageMaker fine-tuning vs. Bedrock model customization — when each is worth it`,
+        `Infrastructure as Code for AI workloads: AWS CDK or Terraform`,
+        `CI/CD pipeline for agent deployment`],
+      mindset:[], assessment:[`Build and deploy a multi-agent workflow with IaC, code-reviewed by a trainer`]},
+    {num:4, phase:"production", badge:"Mandatory", title:"Production Security & LLMOps Engineering", blurb:"Hands-on security implementation, not awareness", hours:"8h",
+      topics:[`OWASP LLM Top 10 — hands-on attack and defend exercises`,
+        `OAuth/SAML/OIDC implementation for enterprise SSO integration`,
+        `Building a full LLMOps pipeline: cost/latency monitoring, alerting, auto-rollback`,
+        `Designing a data governance framework — not just describing one`],
+      mindset:[], assessment:[`Harden a deliberately vulnerable agent deployment and document the fixes`]},
+    {num:5, phase:"arb", badge:"Mandatory", title:"Mock Architecture & Security Review Board", blurb:"Defend a real system you designed", hours:"8h",
+      topics:[`Present and defend a system architecture you designed — not just a pattern choice rationale`,
+        `Justify security posture, data handling, and compliance under adversarial panel questioning`,
+        `Peer ARB exercise: evaluate and score another participant's architecture`],
+      mindset:[`Handling pushback from a senior, skeptical review panel without getting defensive`],
+      assessment:[`Scored on architectural reasoning, security depth, and communication under pressure`]},
+    {num:6, phase:"capstone", badge:"Mandatory", title:"Capstone", blurb:"Production-grade build + full ARB defense", hours:"8h",
+      topics:[`Design and deploy a production-grade solution with IaC`, `Full ARB defense of the complete architecture`, `Present ROI and a governance plan to a simulated executive board`],
+      mindset:[], assessment:[`Senior FDE certification — architecture ownership, ARB performance, and executive communication all scored`]}
+  ]
+},
+
+fde1: {
+  label: "FDE1", name: "FDE Architect", color: "purple",
+  audience: "10+ years professional experience",
+  days: 5, hours: 40, cloud: "AWS", cert: "FDE Architect",
+  hasEntryPaths: false, hasArb: true,
+  certBlurb: "Awarded after you present a reference architecture and governance plan to a simulated executive board, and take a seat on the Mock Architecture & Security Review Board to evaluate a peer's submission.",
+  roleCallout: `<strong>What you'll be able to do:</strong> set the technical direction across a portfolio of AI initiatives — design reference architectures other teams reuse, build governance frameworks, chair the review boards that keep delivery safe and consistent, and mentor the FDEs below you. This is the top of the ladder — no foundation days, this track assumes mastery of everything below it.`,
+  roleColor: "rgba(167,139,250,0.05)", roleBorder: "rgba(167,139,250,0.25)",
+  days_detail: [
+    {num:1, phase:"mindset", badge:"Mandatory", title:"Org-Wide AI Strategy & Executive Communication", blurb:"Board-level communication and mentoring", hours:"8h",
+      topics:[`Portfolio-level initiative sequencing across multiple accounts`,
+        `Board-level communication: framing AI strategy for a CFO/CEO audience`,
+        `Mentoring and coaching junior FDEs — giving technical feedback that lands`,
+        `Vendor and licensing negotiation awareness for large AI deployments`],
+      mindset:[], assessment:[`Prepare and deliver a board-level AI strategy briefing`]},
+    {num:2, phase:"hyperscaler", badge:"Mandatory", title:"Reference Architecture on AWS", blurb:"Multi-account, Well-Architected design", hours:"8h",
+      topics:[`Multi-account, multi-region architecture using AWS Organizations and Control Tower`,
+        `AWS Well-Architected Framework review for AI workloads, including the Generative AI Lens`,
+        `Designing reusable RAG/agent platform patterns for other FDEs to consume`,
+        `Cross-cloud portability strategy — what to abstract, what not to bother abstracting`],
+      mindset:[], assessment:[`Design a reference architecture for a multi-account AI platform, reviewed against the Well-Architected Framework`]},
+    {num:3, phase:"production", badge:"Mandatory", title:"Enterprise AI Governance Design", blurb:"Building governance frameworks from scratch", hours:"8h",
+      topics:[`Designing an AI governance framework from scratch: EU AI Act and NIST AI RMF-aligned programs`,
+        `Model risk management and audit logging design`,
+        `Leading red-team and adversarial testing programs across an account`,
+        `Org-wide FinOps: chargeback models, reserved capacity strategy at scale`],
+      mindset:[], assessment:[`Draft a governance framework document for a regulated-industry AI deployment`]},
+    {num:4, phase:"arb", badge:"Mandatory", title:"Chairing the Mock Architecture & Security Review Board", blurb:"Lead and evaluate, don't just defend", hours:"8h",
+      topics:[`Chair and run a mock ARB/SRB session for FDE2/FDE3/FDE4 capstone submissions`,
+        `Set and apply the technical bar: what passes, what gets sent back`,
+        `Running a security review board: probing for gaps other panelists miss`],
+      mindset:[`Giving hard feedback without discouraging a junior team`],
+      assessment:[`Score and provide written feedback on two peer architecture submissions`]},
+    {num:5, phase:"capstone", badge:"Mandatory", title:"Capstone", blurb:"Reference architecture + governance + peer critique", hours:"8h",
+      topics:[`Design a reference architecture and governance framework for a portfolio of AI initiatives`,
+        `Present to a simulated executive board`,
+        `Critique and mentor a peer's architecture submission live`],
+      mindset:[], assessment:[`FDE Architect certification — architecture, governance design, board leadership, and mentoring all scored`]}
+  ]
+}
+
+};
+
+const PROGRESSION_ROWS = [
+  {skill:"Coding & Cloud Delivery", vals:["Basic scripting, guided", "Production-ready, independent", "Scalable & reusable", "Framework / platform level"]},
+  {skill:"AI / GenAI Understanding", vals:["Foundational awareness", "Applied RAG & Agents", "Multi-agent, advanced engineering", "Strategic AI decision-making"]},
+  {skill:"Troubleshooting", vals:["Reactive — fix when told", "Systematic", "Anticipatory", "Preventive — designs it out"]},
+  {skill:"Cloud & System Architecture", vals:["None", "Low-level design, guided", "End-to-end system architecture", "Enterprise reference architecture"]},
+  {skill:"Scope of Ownership", vals:["Tasks", "Projects", "Client accounts", "Organization-wide"]},
+  {skill:"Client / Stakeholder Communication", vals:["Supervised", "Independent", "Account & executive level", "Board level"]},
+  {skill:"Influence", vals:["None", "Project team", "Cross-team", "Org-wide — mentors other FDEs"]}
+];
+
+function renderProgressionTable() {
+  const tbody = document.getElementById("progression-table-body");
+  tbody.innerHTML = PROGRESSION_ROWS.map(row => `
+    <tr>
+      <td class="topic-name">${row.skill}</td>
+      <td>${row.vals[0]}</td>
+      <td>${row.vals[1]}</td>
+      <td>${row.vals[2]}</td>
+      <td>${row.vals[3]}</td>
+    </tr>`).join("");
+}
+
+function renderTabs() {
+  const bar = document.getElementById("tab-bar");
+  bar.innerHTML = Object.keys(TRACKS).map(key => {
+    const t = TRACKS[key];
+    return `<div class="tab-btn" data-track="${key}" onclick="setActiveTrack('${key}')">
+      <div class="tb-level">${t.label}</div>
+      <div class="tb-name">${t.name}</div>
+    </div>`;
+  }).join("");
+}
+
+let activeTrack = "fde4";
+
+function setActiveTrack(key) {
+  activeTrack = key;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.track === key));
+  renderTrackContent(key);
+}
+
+function renderTrackContent(key) {
+  const t = TRACKS[key];
+  const container = document.getElementById("track-content");
+
+  let entryHtml = "";
+  if (t.hasEntryPaths) {
+    entryHtml = `<p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem; padding: 0.75rem 1rem; background: var(--surface); border: 1px dashed var(--border); border-radius: 8px;"><strong style="color: var(--text);">Placement note:</strong> a short entry assessment checks your existing coding and AI knowledge. Depending on the result, you may start at Day 1, Day 2, or Day 5 — you skip what you already know.</p>`;
+  }
+
+  const arbNote = t.hasArb
+    ? `<div class="diff-section"><div class="diff-card" style="border-left-color: var(--red);"><h4 style="color: var(--red);">Mock Architecture &amp; Security Review Board Included</h4>Only Senior FDE and FDE Architect tracks include a full Mock ARB/SRB. Defending a real architecture under adversarial panel questioning is the core differentiator that separates these two levels from FDE3/FDE4.</div></div>`
+    : `<div class="diff-section"><div class="diff-card" style="border-left-color: var(--text-muted);"><h4 style="color: var(--text-muted);">No Formal Mock ARB/SRB at This Level</h4>This track ends each production-readiness phase with a lighter peer/trainer capstone-readiness review instead of a full board defense. Formal Mock ARB/SRB begins at Senior FDE (FDE2).</div></div>`;
+
+  const dayCards = t.days_detail.map(d => `
+    <div class="day-card ph-${d.phase}" onclick="toggleDay('${key}', ${d.num})" id="dcard-${key}-${d.num}">
+      <div class="day-card-top"><span class="day-card-num">DAY ${d.num}</span><span class="day-card-badge">${d.badge}</span></div>
+      <h4>${d.title}</h4>
+      <p>${d.blurb}</p>
+      <div class="day-hours">${d.hours}</div>
+    </div>`).join("");
+
+  const dayDetails = t.days_detail.map(d => `
+    <div class="day-detail" id="ddetail-${key}-${d.num}">
+      <div class="detail-header"><h3>Day ${d.num} — ${d.title} (${d.hours})</h3><button class="detail-close" onclick="toggleDay('${key}', ${d.num})">&times;</button></div>
+      <div class="detail-grid">
+        <div class="detail-section topics"><h4>Topics</h4><ul>${d.topics.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+        <div>
+          ${d.mindset.length ? `<div class="detail-section mindset"><h4>FDE Mindset</h4><ul>${d.mindset.map(x=>`<li>${x}</li>`).join("")}</ul></div>` : ""}
+          <div class="detail-section assessment" style="margin-top:1rem;"><h4>Assessment</h4><ul>${d.assessment.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+        </div>
+      </div>
+      ${d.note ? `<p class="detail-note">${d.note}</p>` : ""}
+    </div>`).join("");
+
+  container.innerHTML = `
+    <div class="track-stats">
+      <div class="track-stat"><div class="num">${t.days}</div><div class="label">Days</div></div>
+      <div class="track-stat"><div class="num">${t.hours}</div><div class="label">Hours</div></div>
+      <div class="track-stat"><div class="num">${t.cloud}</div><div class="label">Cloud</div></div>
+      <div class="track-stat"><div class="num">${t.cert}</div><div class="label">Certification</div></div>
+    </div>
+    <div class="role-callout" style="background:${t.roleColor}; border:1px solid ${t.roleBorder};">${t.roleCallout}</div>
+    <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:1.25rem;"><strong style="color:var(--text);">Audience:</strong> ${t.audience}</p>
+    ${entryHtml}
+    <div class="ladder-section">
+      <h2>Program at a Glance — Click Any Day to Explore</h2>
+      <div class="day-cards-grid">${dayCards}</div>
+    </div>
+    <div id="day-details-${key}">${dayDetails}</div>
+    ${arbNote}
+    <div class="cert-section">
+      <div class="cert-title">${t.cert} Certification</div>
+      <p>${t.certBlurb}</p>
+    </div>
+  `;
+}
+
+function toggleDay(trackKey, n) {
+  const el = document.getElementById(`ddetail-${trackKey}-${n}`);
+  if (!el) return;
+  const isActive = el.classList.contains("active");
+  document.querySelectorAll(`#day-details-${trackKey} .day-detail`).forEach(d => d.classList.remove("active"));
+  document.querySelectorAll(`#track-content .day-card`).forEach(c => c.classList.remove("active"));
+  if (!isActive) {
+    el.classList.add("active");
+    const card = document.getElementById(`dcard-${trackKey}-${n}`);
+    if (card) card.classList.add("active");
+    el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+}
+
+renderProgressionTable();
+renderTabs();
+setActiveTrack("fde4");
+</script>
+
+</body>
+</html>
